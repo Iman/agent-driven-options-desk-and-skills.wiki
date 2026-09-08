@@ -11,6 +11,7 @@
 - [Reading results](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Reading-Results)
 - [Troubleshooting](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Troubleshooting)
 - [Architecture and diagrams](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Architecture)
+- [Master algorithm](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Algorithm)
 - [Preserved project reference](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Reference-README)
 - [Earlier FAQ](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Reference-FAQ)
 - [Earlier installation guide](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Reference-INSTALL)

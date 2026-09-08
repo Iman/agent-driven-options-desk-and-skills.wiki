@@ -31,6 +31,7 @@ The hosted and local SYNTH examples are separate teaching samples. Their numbers
 
 - [Read the results](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Reading-Results): units, missing data, model assumptions, and comparison limits.
 - [Architecture](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Architecture): packages, artifacts, and the calculation path.
+- [Master algorithm](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Algorithm): skills, loops, graph routing, prompts, backtests, and paper tests in one pseudocode reference.
 - [Development](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Development): checks, screenshots, and documentation maintenance.
 - [Documentation map](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Documentation-Map): guides and reference material.
 
