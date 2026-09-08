@@ -1,0 +1,3 @@
+[Guide home](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Home) · [Examples](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Examples) · [Troubleshooting](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Troubleshooting) · [Repository](https://github.com/Iman/agent-driven-options-desk-and-skills)
+
+Research software. Source available for noncommercial use. Read the [license](https://github.com/Iman/agent-driven-options-desk-and-skills/blob/main/LICENSES.md) and [disclaimer](https://github.com/Iman/agent-driven-options-desk-and-skills/blob/main/DISCLAIMER.md).
