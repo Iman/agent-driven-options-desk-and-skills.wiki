@@ -2,6 +2,8 @@
 
 [Guide home](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Home) | [Installation](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Installation) | [Examples](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Examples)
 
+For manual, shell, `npx`, or browser ZIP installation, start with [Install skills in your agent](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Skill-Installation).
+
 Install the local tools before the local plugin.
 For a browser agent, use the separate hosted connection.
 
@@ -75,6 +77,9 @@ Provider commands require an enabled data source.
 Use [Loops](https://github.com/Iman/agent-driven-options-desk-and-skills/blob/main/LOOPS.md) for budgets, stop conditions, and scheduling limits.
 
 ## Browser agents and the hosted service
+
+Follow the separate [ChatGPT steps](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Skill-Installation#chatgpt) or [Claude chat steps](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Skill-Installation#claude-chat).
+They include individual skill uploads, account requirements, and the MCP connection.
 
 The hosted MCP endpoint is:
 

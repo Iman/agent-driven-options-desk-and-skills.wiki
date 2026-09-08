@@ -2,6 +2,24 @@
 
 [Guide home](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Home) | [API inventory](https://github.com/Iman/agent-driven-options-desk-and-skills/blob/main/docs/INVENTORY.md) | [Development](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Development)
 
+## Detailed reference and preserved content
+
+The earlier long-form documentation remains available here in full:
+
+| Preserved page | Includes |
+|---|---|
+| [Project reference](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Reference-README) | Original architecture, seven diagrams, mathematics, providers, asset classes, extension points, audit findings, screenshots, examples, and licensing discussion. |
+| [Earlier FAQ](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Reference-FAQ) | Original questions, explanations, measurements, and research caveats. |
+| [Earlier installation guide](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Reference-INSTALL) | Previous setup routes and their recorded verification notes. |
+
+These pages preserve revision `9626273`, immediately before the guide rewrite.
+They retain historical claims as historical material. Use [skill installation](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Skill-Installation) for current setup steps.
+The [preservation manifest](https://github.com/Iman/agent-driven-options-desk-and-skills/blob/main/docs/reference-preservation.json) records source hashes and diagram counts.
+
+Read the original [design rationale](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Reference-README#architecture), [data flow](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Reference-README#how-data-flows),
+[artifact contracts](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Reference-README#artifacts-and-contracts), [extension guide](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Reference-README#extending-it),
+and [engineering verification notes](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Reference-README#what-has-been-verified).
+
 ## Calculation path
 
 ```mermaid
@@ -87,3 +105,172 @@ Hosted skills live in `openai-skills/`.
 
 Use the [capabilities catalogue](https://github.com/Iman/agent-driven-options-desk-and-skills/blob/main/docs/CAPABILITIES.md) for interfaces and the [generated inventory](https://github.com/Iman/agent-driven-options-desk-and-skills/blob/main/docs/INVENTORY.md) for source symbols.
 Use [Loops](https://github.com/Iman/agent-driven-options-desk-and-skills/blob/main/LOOPS.md) for the bounded graph and recurring workflows.
+
+## Restored design diagrams
+
+The seven diagrams below come from that preserved README edition.
+The package diagram uses lighter backgrounds for readable labels. The archive retains its original styling.
+They are reference diagrams, not fresh test or market measurements.
+The request sequence uses the recorded August 30, 2026 sample counts.
+The provider drawing is schematic: Alpha Vantage supplies history and quotes, not option chains.
+
+### Packages and runtime boundaries
+
+```mermaid
+flowchart TB
+    subgraph clients["Ways in"]
+        claude["Claude Code<br/>reads SKILL.md"]
+        codex["Codex<br/>reads .agents/skills"]
+        gemini["Gemini CLI<br/>reads GEMINI.md"]
+        human["A person<br/>types commands"]
+    end
+
+    mcp["MCP server<br/>stdio, standard library only<br/>12 tools"]
+    cli["CLI<br/>optiondesk chain, greeks, exposure, plots,<br/>strategy, compare, simulate,<br/>backtest, forward"]
+
+    subgraph shell["shell"]
+        providers["Provider registry<br/>resolve by capability,<br/>not by vendor"]
+        contracts["JSON contracts<br/>8 schemas + validator"]
+        artifacts["Artifact writer<br/>atomic, provenance,<br/>degraded and notes"]
+        bridge["engine_bridge<br/>THE ONLY IMPORT<br/>OF THE ENGINE"]
+    end
+
+    subgraph engine["engine &nbsp;(the numbers)"]
+        pricing["pricing<br/>Black-Scholes-Merton,<br/>16 Greeks, implied vol"]
+        strategies["strategies<br/>payoff, playbook,<br/>outlook, friction"]
+        analytics["analytics<br/>gamma exposure, walls,<br/>max pain, smile, ranking"]
+        simulation["simulation<br/>GARCH-t by MCMC,<br/>paths, VaR and ES"]
+        backtest["backtest<br/>runner, statistics,<br/>forward marking"]
+    end
+
+    yahoo[("Yahoo<br/>free, delayed")]
+    disk[("Artifact directory<br/>~/TradingDesk/option-desk")]
+    dash["Dashboard<br/>FastAPI or stdlib,<br/>ECharts vendored"]
+
+    claude --> mcp
+    codex --> mcp
+    gemini --> mcp
+    human --> cli
+    mcp --> cli
+    cli --> providers
+    cli --> bridge
+    providers --> yahoo
+    bridge --> pricing
+    bridge --> strategies
+    bridge --> analytics
+    bridge --> simulation
+    bridge --> backtest
+    cli --> contracts
+    contracts --> artifacts
+    artifacts --> disk
+    disk --> dash
+
+    style engine fill:#f4edff,stroke:#7c3aed,color:#1f2328
+    style shell fill:#eaf2ff,stroke:#2f6feb,color:#1f2328
+    style bridge fill:#fff4e5,stroke:#b45309,color:#1f2328
+```
+
+### Artifacts between commands
+
+```mermaid
+flowchart LR
+    provider[("Provider")] -->|quotes| chain["chain<br/><i>chain_SYM_EXPIRY.json</i>"]
+    provider -->|daily closes| sim["simulate<br/><i>simulation_SYM_Nd.json</i>"]
+    provider -->|daily closes| bt["backtest<br/><i>backtest_SYM_STRAT.json</i>"]
+
+    chain --> greeks["greeks<br/><i>greeks_SYM_EXPIRY.json</i>"]
+    chain --> exposure["exposure<br/><i>exposure_SYM_EXPIRY.json</i>"]
+    chain --> strategy["strategy<br/><i>strategy_SYM_NAME_EXPIRY.json</i>"]
+    strategy --> compare["compare<br/><i>comparison_SYM_EXPIRY.json</i>"]
+    strategy --> forward["forward<br/><i>forward_ledger.json</i>"]
+    chain --> forward
+    strategy --> sim
+
+    greeks --> dash["dashboard"]
+    exposure --> dash
+    compare --> dash
+    sim --> dash
+    bt --> dash
+    forward --> dash
+```
+
+### One MCP request from agent to disk
+
+```mermaid
+sequenceDiagram
+    participant A as Agent
+    participant M as MCP server
+    participant C as CLI command
+    participant P as Provider
+    participant E as Engine
+    participant D as Disk
+
+    A->>M: tools/call option_chain_snapshot {symbol: SPY}
+    M->>C: chain.run(args)
+    C->>P: resolve(option_chain) then fetch
+    P-->>C: 607 contracts, spot, listed expiries
+    C->>E: implied_vol per contract (via bridge)
+    E-->>C: 595 solved, 12 refused as unidentified
+    C->>C: validate against chain_snapshot schema
+    C->>D: atomic write, tmp then replace
+    C-->>M: {artifact, contracts, with_iv, degraded, notes}
+    M-->>A: JSON summary
+```
+
+### Structure outlook map
+
+```mermaid
+flowchart LR
+    sb["-2<br/>strong bearish"] --- mb["-1<br/>mild bearish"] --- n["0<br/>neutral"] --- mu["+1<br/>mild bullish"] --- su["+2<br/>strong bullish"]
+
+    sb -.-> lp["long put<br/>protective put"]
+    mb -.-> bps["bear put spread"]
+    n -.-> ic["iron condor<br/>iron butterfly<br/>butterfly<br/>cash-secured put"]
+    mu -.-> bcs["bull call spread<br/>covered call"]
+    su -.-> lc["long call<br/>straddle, strangle"]
+```
+
+### Skills and generated runtime instructions
+
+```mermaid
+flowchart TB
+    skill["shell/skills/*/SKILL.md<br/>one source of truth"]
+    gen["shell/tools/gen_runtime_docs.py"]
+    agents["AGENTS.md<br/>rules and commands<br/>for Codex"]
+    gemini["GEMINI.md<br/>for Gemini CLI"]
+    claude["Claude Code reads<br/>SKILL.md directly"]
+    mcpserver["optiondesk-mcp<br/>typed tool schemas"]
+
+    skill --> gen
+    gen --> agents
+    gen --> gemini
+    skill --> claude
+    skill -. "same capabilities" .-> mcpserver
+    mcpserver --> claude
+    mcpserver --> agents
+    mcpserver --> gemini
+```
+
+### Provider resolution
+
+```mermaid
+flowchart LR
+    need["A command needs<br/>option_chain"] --> reg{"Registry<br/>priority order"}
+    reg -->|"key present"| paid["Alpha Vantage<br/>key required, history and quotes"]
+    reg -->|"local acknowledgement"| yahoo["Yahoo<br/>local personal research<br/>delayed"]
+    reg -->|"nothing can answer"| err["ProviderUnavailable<br/>naming every candidate<br/>and why each was skipped"]
+    paid --> art["artifact records<br/>provider_used"]
+    yahoo --> art
+```
+
+### License boundaries
+
+```mermaid
+flowchart LR
+    free["Noncommercial use<br/>study, research, hobby,<br/>charities, schools, government"]
+    work["option desk<br/>engine, shell, agent, skills"]
+    paid["Commercial use<br/>funds, products, paid research,<br/>fundraising on the back of it"]
+
+    free -->|"no permission needed"| work
+    paid -.->|"written agreement first"| work
+```

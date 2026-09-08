@@ -39,3 +39,5 @@ The software is free for noncommercial use under the [project license](https://g
 [Privacy](https://github.com/Iman/agent-driven-options-desk-and-skills/blob/main/PRIVACY.md) and the [research disclaimer](https://github.com/Iman/agent-driven-options-desk-and-skills/blob/main/DISCLAIMER.md) explain the boundaries.
 
 Next: [Complete the first walkthrough](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Getting-Started).
+
+[Install skills by platform](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Skill-Installation) · [Architecture and preserved reference](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Architecture#detailed-reference-and-preserved-content)

@@ -40,3 +40,5 @@
 
 Maintainers can find directory packaging and evaluation material in the [submission pack](https://github.com/Iman/agent-driven-options-desk-and-skills/blob/main/docs/SUBMISSION.md).
 Those instructions are separate from end-user installation.
+
+[Install skills by platform](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Skill-Installation) · [Architecture and preserved reference](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Architecture#detailed-reference-and-preserved-content)
