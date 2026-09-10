@@ -23,6 +23,10 @@
 | [FAQ](https://github.com/Iman/agent-driven-options-desk-and-skills/blob/main/FAQ.md) | Common questions and historical examples. |
 | [Capabilities](https://github.com/Iman/agent-driven-options-desk-and-skills/blob/main/docs/CAPABILITIES.md) | Feature and interface catalogue. |
 | [Architecture](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Architecture) | Package and artifact boundaries. |
+| [Master algorithm](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Algorithm) | Pseudocode for skills, loops, graph routing, prompts, backtests, and paper tests. |
+| [Diagram gallery](https://github.com/Iman/agent-driven-options-desk-and-skills/blob/main/docs/diagrams/README.md) | Editable PlantUML sources with SVG and PNG renderings. |
+| [Testing guide](https://github.com/Iman/agent-driven-options-desk-and-skills/blob/main/docs/TESTING.md) | Test layers, commands, and the coverage gate. |
+| [Preserved reference pages](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Reference-README) | Earlier README, [FAQ](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Reference-FAQ), and [installation guide](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Reference-INSTALL) at revision `9626273`, with hashes in the [preservation manifest](https://github.com/Iman/agent-driven-options-desk-and-skills/blob/main/docs/reference-preservation.json). |
 | [API inventory](https://github.com/Iman/agent-driven-options-desk-and-skills/blob/main/docs/INVENTORY.md) | Generated public source reference. |
 | [Loops](https://github.com/Iman/agent-driven-options-desk-and-skills/blob/main/LOOPS.md) | Repeated workflows and the bounded graph. |
 | [Development](https://github.com/Iman/agent-driven-options-desk-and-skills/wiki/Development) | Validation, generation, screenshots, and wiki publication. |
